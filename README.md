@@ -887,7 +887,7 @@ Rather than loading source data directly into normalized tables, the ETL uses a 
 
 A full write-up of the methodology, results framing and business value is available in [Postgres HR Schema Report](reports/TechABC_HR_Final_Report.pdf).
 
-A summary presentation of this modernization project is available in [Postgres HR Schema Presentation](reports/ hr-db_presentation.pdf).
+A summary presentation of this modernization project is available in [Postgres HR Schema Presentation](reports/hr-db_presentation.pdf).
 
 ## Future Roadmap
 
