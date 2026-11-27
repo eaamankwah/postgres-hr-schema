@@ -1,4 +1,4 @@
-# Tech ABC Corp — HR Database
+# Postgres HR Schema
 
 > **Enterprise PostgreSQL 15 Human Resources Database**  
 > Replacing a shared Excel spreadsheet with a secure, normalized, ACID-compliant relational database for a 200-person multi-location technology company.
@@ -51,7 +51,7 @@
 
 ---
 
-## 🏢 Business Scenario
+## Business Scenario
 
 Tech ABC Corp's **WOPR AI gaming console** achieved extraordinary commercial success, driving headcount from **10 → 200 employees in 6 months** — with a committed **20% year-over-year growth target** for the next 5 years (projecting ~497 employees by 2031).
 
@@ -586,8 +586,8 @@ PostgreSQL's security model uses **default deny** — no access is granted unles
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/techabc/hr-database.git
-cd hr-database
+git clone https://github.com/eaamankwah/postgres-hr-schema.git
+cd postgres-hr-schema
 ```
 
 **2. Create the database** *(connect as a PostgreSQL superuser)*
@@ -826,39 +826,19 @@ ORDER BY table_name;
 ## Project Files
 
 ```
-techabc-hr-db-modernization/
-│
-├──   hr-dataset.xlsx                       Source data (205 rows × 15 columns)
-├──   StageTableLoad.sql                    Raw source data load into staging (205 INSERT rows into proj_stg)
-│
-├──   TechABC_HR_Database_PostgreSQL.sql    Main script (DDL + Staging ETL + CRUD)
-│       ├── Section 1:   CREATE lookup tables (department, job_title, location, education_level)
-│       ├── Section 2:   CREATE core tables (employee, employee_job_history)
-│       ├── Section 3:   ADD foreign key constraints
-│       ├── Section 4:   CREATE views (vw_employee_public, vw_employee_full)
-│       ├── Section 5:   CREATE staging table (proj_stg DDL)
-│       ├── Section 6:   LOAD staging table (raw INSERT rows from source)
-│       ├── Section 7:   ETL — INSERT...SELECT lookup tables from staging
-│       ├── Section 8:   ETL — INSERT...SELECT employee from staging (FK resolved)
-│       ├── Section 9:   ETL — INSERT...SELECT job history from staging (sentinel → NULL)
-│       └── Section 10:  CRUD Q1–Q7 validation queries
-│
-├──   TechABC_HR_Step4_PostgreSQL.sql        Advanced objects (Step 4: Above & Beyond)
-│       ├── Q1: CREATE VIEW vw_excel_replica
-│       ├── Q2: CREATE FUNCTION sp_get_employee_job_history()
-│       └── Q3: NoMgr role + column-level GRANT/REVOKE
-│
-├──   ERD_Diagrams_PostgreSQL.html           Interactive ERD diagrams (open in browser)
-│       ├── Conceptual ERD
-│       ├── Logical ERD (3NF, snake_case attributes)
-│       └── Physical ERD (PostgreSQL types, Crow's foot notation)
-│
-├──   HR_Database_Proposal.docx              Step 1: Business & Technical Requirements
-├──   HR_Database_Steps2and3.docx            Steps 2 & 3: ERD Design + Implementation
-├──   HR_Database_Step4.docx                 Step 4: Above and Beyond documentation
-├──   TechABC_HR_Final_Report.docx           Comprehensive project report (all sections)
-│
-└──   README.md                              This file
+postgres-hr-schema/
+├── data/
+│   └── hr-dataset.xlsx
+├── reports/
+│   ├── TechABC_HR_Final_Report.docx
+│   └── hr-db_presentation.pdf
+├── sql/
+│   ├── 01_schema_and_etl.sql          # Renamed from TechABC_HR_Database.sql (or keep original name)
+│   └── 02_stage_table_load.sql        # Renamed from StageTableLoad.sql (or keep original name)
+├── .gitignore                         # Ignore .DS_Store
+├── LICENSE                            # Already present ✓
+└── README.md                          # Sync filenames, paths, and clone URL
+
 ```
 
 ---
